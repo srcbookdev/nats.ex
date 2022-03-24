@@ -701,6 +701,10 @@ defmodule Gnat do
     %{state | waiting_on_pong: false}
   end
 
+  defp process_message(:ok, state) do
+    state
+  end
+
   defp process_message({:error, message}, state) do
     :error_logger.error_report(
       type: :gnat_error_from_broker,
