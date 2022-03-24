@@ -124,7 +124,8 @@ defmodule Gnat do
     ssl_opts: [],
     tls: false,
     inbox_prefix: "_INBOX.",
-    no_responders: false
+    no_responders: false,
+    use_inbox: true
   }
 
   @request_sid 0
@@ -402,7 +403,12 @@ defmodule Gnat do
           waiting_on_pong: false
         }
 
-        state = create_request_subscription(state)
+        state = if connection_settings.use_inbox do
+          create_request_subscription(state)
+        else
+          state
+        end
+
         {:ok, state}
 
       {:error, reason} ->
